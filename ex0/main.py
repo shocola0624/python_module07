@@ -6,14 +6,10 @@ def create_creature_card(creature_name: str) -> Optional[CreatureCard]:
     try:
         from tools.card_generator import CardGenerator
 
+        creature_args = ["name", "cost", "rarity", "attack", "health"]
         generator = CardGenerator()
         creature = generator.get_creature(creature_name)
-        name = creature.get("name")
-        cost = creature.get("cost")
-        rarity = creature.get("rarity")
-        attack = creature.get("attack")
-        health = creature.get("health")
-        return CreatureCard(name, cost, rarity, attack, health)
+        return CreatureCard(*(creature.get(arg) for arg in creature_args))
 
     except ModuleNotFoundError as e:
         print(e)
