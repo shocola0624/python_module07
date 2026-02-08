@@ -1,15 +1,46 @@
 from abc import ABC
+from typing import Any, Dict
+from enum import Enum
 
 
 class Card(ABC):
+
+    class CardType(Enum):
+        CREATURE = "Creature"
+        SPELL = "Spell"
+        ARTIFACT = "Artifact"
+
     def __init__(self, name: str, cost: int, rarity: str) -> None:
-        pass
+        self.card_data = {
+            "name": name,
+            "cost": cost,
+            "rarity": rarity
+        }
 
-    def play(self, game_state: dict) -> dict:
-        pass
+    def play(self, game_state: Dict) -> Dict[str, Any]:
+        name = self.card_data.get("name")
 
-    def get_card_info(self) -> dict:
-        pass
+        available_mana = game_state.get("available_mana")
+        if self.is_playable(available_mana):
+            mana_used = self.card_data.get("cost")
+        else:
+            mana_used = 0
+
+        play_result = {
+            "card_played": name,
+            "mana_used": mana_used,
+            "effect": f"Played {name}"
+        }
+        return play_result
+
+    def get_card_info(self) -> Dict[str, Any]:
+        return self.card_data
 
     def is_playable(self, available_mana: int) -> bool:
-        pass
+        cost = self.card_data.get("cost")
+        try:
+            if available_mana >= cost:
+                return True
+        except TypeError:
+            return False
+        return False
