@@ -10,6 +10,12 @@ class Card(ABC):
         SPELL = "Spell"
         ARTIFACT = "Artifact"
 
+    class Rarity(Enum):
+        COMMON = "Common"
+        UNCOMMON = "Uncommon"
+        RARE = "Rare"
+        LEGENDARY = "Legendary"
+
     def __init__(self, name: str, cost: int, rarity: str) -> None:
         self.card_data = {
             "name": name,
