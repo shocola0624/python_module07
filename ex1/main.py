@@ -9,7 +9,7 @@ def create_creature_card(creature_name: str) -> Optional[CreatureCard]:
     try:
         from tools.card_generator import CardGenerator
 
-        creature_args = ["name", "cost", "rarity", "attack", "health"]
+        creature_args = ("name", "cost", "rarity", "attack", "health")
         generator = CardGenerator()
         creature = generator.get_creature(creature_name)
         return CreatureCard(*(creature.get(arg) for arg in creature_args))
@@ -28,7 +28,7 @@ def create_spell_card(spell_name: str) -> Optional[SpellCard]:
     try:
         from tools.card_generator import CardGenerator
 
-        spell_args = ["name", "cost", "rarity", "effect_type"]
+        spell_args = ("name", "cost", "rarity", "effect_type")
         generator = CardGenerator()
         spell = generator.get_spell(spell_name)
         return SpellCard(*(spell.get(arg) for arg in spell_args))
@@ -47,7 +47,7 @@ def create_artifact_card(artifact_name: str) -> Optional[ArtifactCard]:
     try:
         from tools.card_generator import CardGenerator
 
-        artifact_args = ["name", "cost", "rarity", "durability", "effect"]
+        artifact_args = ("name", "cost", "rarity", "durability", "effect")
         generator = CardGenerator()
         artifact = generator.get_artifact(artifact_name)
         return ArtifactCard(*(artifact.get(arg) for arg in artifact_args))

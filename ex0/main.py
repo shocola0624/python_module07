@@ -6,7 +6,7 @@ def create_creature_card(creature_name: str) -> Optional[CreatureCard]:
     try:
         from tools.card_generator import CardGenerator
 
-        creature_args = ["name", "cost", "rarity", "attack", "health"]
+        creature_args = ("name", "cost", "rarity", "attack", "health")
         generator = CardGenerator()
         creature = generator.get_creature(creature_name)
         return CreatureCard(*(creature.get(arg) for arg in creature_args))
