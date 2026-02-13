@@ -9,6 +9,7 @@ class Card(ABC):
         CREATURE = "Creature"
         SPELL = "Spell"
         ARTIFACT = "Artifact"
+        ELITE = "Elite"
 
     class Rarity(Enum):
         COMMON = "Common"
@@ -29,6 +30,7 @@ class Card(ABC):
         available_mana = game_state.get("available_mana")
         if self.is_playable(available_mana):
             mana_used = self.card_data.get("cost")
+            game_state["available_mana"] -= mana_used
         else:
             mana_used = 0
 

@@ -12,6 +12,7 @@ class EliteCard(Card, Combatable, Magical):
             ) -> None:
         super().__init__(name, cost, rarity)
         card_data = {
+            "type": Card.CardType.ELITE.value,
             "attack": attack,
             "combat_type": combat_type,
             "defence": defence,
