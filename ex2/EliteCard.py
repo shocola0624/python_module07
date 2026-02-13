@@ -76,7 +76,7 @@ class EliteCard(Card, Combatable, Magical):
 
     def get_combat_stats(self) -> Dict[str, Any]:
         card_data = self.card_data
-        combat_stats_key = ["attack", "combat_type"]
+        combat_stats_key = ("attack", "combat_type")
         combat_stats = {
             key: card_data.get(key) for key in combat_stats_key
         }
