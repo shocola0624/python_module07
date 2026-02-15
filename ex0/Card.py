@@ -10,6 +10,7 @@ class Card(ABC):
         SPELL = "Spell"
         ARTIFACT = "Artifact"
         ELITE = "Elite"
+        TOURNAMENT = "Tournament"
 
     class Rarity(Enum):
         COMMON = "Common"
