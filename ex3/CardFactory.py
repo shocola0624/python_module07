@@ -1,8 +1,15 @@
 from abc import ABC
+from enum import Enum
 from ex0.Card import Card
 
 
 class CardFactory(ABC):
+    class Type(Enum):
+        DRAGON = "dragon"
+        GOBLIN = "goblin"
+        FIREBALL = "fireball"
+        MANA_RING = "mana_ring"
+
     def create_creature(self, name_or_power: str | int | None = None) -> Card:
         pass
 

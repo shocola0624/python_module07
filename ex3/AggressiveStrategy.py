@@ -1,10 +1,10 @@
 from typing import Any, Dict, List, Optional
-from ex1.Card import Card
+from ex0.Card import Card
 from ex3.GameStrategy import GameStrategy
 
 
 class AggressiveStrategy(GameStrategy):
-    def __init__(self, game_state: Optional[Dict[str: Any]]) -> None:
+    def __init__(self, game_state: Optional[Dict[str, Any]]) -> None:
         self.game_state = game_state
 
     def execute_turn(self, hand: List[Card], battlefield: List[Card]) -> Dict:
@@ -30,14 +30,18 @@ class AggressiveStrategy(GameStrategy):
                 break
             else:
                 play = c.play(game_state)
+                card_name = card_info.get("name")
+                cards_played.append(card_name)
                 hand.remove(c)
                 card_type = card_info.get("type")
-                if card_type in summonable_types:
-                    battlefield.append(c)
-                elif card_type == SPELL:
-                    damage_dealt += cost
                 mana_used += cost
                 mana -= cost
+                # summonable types: summon
+                if card_type in summonable_types:
+                    battlefield.append(c)
+                # spell type:
+                elif card_type == SPELL:
+                    damage_dealt += cost
         game_state["available_mana"] = mana
 
         for c in battlefield:
@@ -46,7 +50,10 @@ class AggressiveStrategy(GameStrategy):
             if attack:
                 damage_dealt += attack
 
-        targets_attacked = self.prioritize_targets(available_targets)
+        prioritized_targets = self.prioritize_targets(available_targets)
+        targets_attacked = [
+            card.get_card_info().get("name") for card in prioritized_targets
+        ]
         action_result = {
             "cards_played": cards_played,
             "mana_used": mana_used,
@@ -54,7 +61,6 @@ class AggressiveStrategy(GameStrategy):
             "damage_dealt": damage_dealt
         }
         return action_result
-
 
     def get_strategy_name(self) -> str:
         return "AggressiveStrategy"
