@@ -15,7 +15,6 @@ def main() -> None:
     game_engine.configure_engine(factory, strategy)
 
     hand = game_engine.hand
-    battlefield = game_engine.battlefield
 
     print("=== DataDeck Game Engine ===\n")
 

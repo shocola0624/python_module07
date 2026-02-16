@@ -11,7 +11,7 @@ class GameEngine:
 
     def configure_engine(
         self, factory: CardFactory, strategy: GameStrategy
-        ) -> None:
+    ) -> None:
         self.configured = True
         self.factory = factory
         self.strategy = strategy

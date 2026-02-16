@@ -10,7 +10,7 @@ class TournamentCard (Card, Combatable, Rankable):
         attack: int,    combat_type: str,   defence: int,       mana: int,
         health: int,    wins: int = 0,      losses: int = 0,
         rating: int = 1200
-        ) -> None:
+    ) -> None:
         super().__init__(name, cost, rarity)
         card_data = {
             "type": Card.CardType.TOURNAMENT.value,
@@ -95,4 +95,6 @@ class TournamentCard (Card, Combatable, Rankable):
 
     def get_rank_info(self) -> dict:
         rank_info_keys = ("id", "wins", "losses", "rating")
-        return {k:v for k, v in self.card_data.items() if k in rank_info_keys}
+        return {
+            k: v for k, v in self.card_data.items() if k in rank_info_keys
+        }

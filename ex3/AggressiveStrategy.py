@@ -29,7 +29,7 @@ class AggressiveStrategy(GameStrategy):
             if mana < cost:
                 break
             else:
-                play = c.play(game_state)
+                c.play(game_state)
                 card_name = card_info.get("name")
                 cards_played.append(card_name)
                 hand.remove(c)
