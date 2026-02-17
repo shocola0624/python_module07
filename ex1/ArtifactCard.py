@@ -23,4 +23,8 @@ class ArtifactCard(Card):
         return play_result
 
     def activate_ability(self) -> Dict[str, Any]:
-        pass
+        ability_result = {
+            "durability": self.card_data.get("durability"),
+            "effect": self.card_data.get("effect")
+        }
+        return ability_result
