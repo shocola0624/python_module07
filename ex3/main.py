@@ -36,6 +36,10 @@ def main() -> None:
 
     print("Game Report:")
     print(game_engine.get_engine_status())
+    print()
+
+    print("Abstract Factory + Strategy Pattern: "
+          "Maximum flexibility achieved!")
 
 
 if __name__ == "__main__":

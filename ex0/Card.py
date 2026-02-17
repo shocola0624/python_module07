@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import Any, Dict
 from enum import Enum
 
@@ -25,6 +25,7 @@ class Card(ABC):
             "rarity": rarity
         }
 
+    @abstractmethod
     def play(self, game_state: Dict) -> Dict[str, Any]:
         name = self.card_data.get("name")
 
